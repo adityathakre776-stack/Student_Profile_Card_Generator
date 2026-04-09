@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Student Profile Card Generator — Create stunning, downloadable student profile cards with immersive 3D animations.">
+    <title>StudentCard — Profile Card Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- THREE.JS Canvas (background) -->
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- Custom Cursor System -->
+    <div class="custom-cursor" id="customCursor">
+        <div class="cursor-dot" id="cursorDot"></div>
+        <div class="cursor-ring" id="cursorRing"></div>
+        <div class="cursor-glow" id="cursorGlow"></div>
+        <div class="cursor-trail" id="cursorTrail"></div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <nav class="navbar glass" id="navbar">
+        <div class="nav-brand">
+            <div class="brand-icon-wrapper">
+                <i class="fas fa-id-card-alt brand-icon"></i>
+                <div class="brand-pulse"></div>
+            </div>
+            <span class="brand-text">Student<span class="highlight">Card</span></span>
+        </div>
+        <div class="nav-links">
+            <a href="#generator" class="nav-link active" data-section="generator">
+                <i class="fas fa-magic"></i> <span>Generator</span>
+                <div class="nav-indicator"></div>
+            </a>
+            <a href="#saved" class="nav-link" data-section="saved">
+                <i class="fas fa-layer-group"></i> <span>Saved Profiles</span>
+                <div class="nav-indicator"></div>
+            </a>
+            <a href="report.html" class="nav-link" target="_blank">
+                <i class="fas fa-file-pdf"></i> <span>Report</span>
+                <div class="nav-indicator"></div>
+            </a>
+        </div>
+        <div class="nav-actions">
+            <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">
+                <i class="fas fa-moon"></i>
+                <div class="toggle-bg"></div>
+            </button>
+        </div>
+    </nav>
+
+    <!-- SECTION: Generator -->
+    <main class="main-content" id="generator">
+        <div class="section-header fade-in">
+            <div class="header-badge glass"><i class="fas fa-sparkles"></i> AI-Powered Card Generator</div>
+            <h1>Create Your <span class="gradient-text animated-gradient">Profile Card</span></h1>
+            <p class="subtitle">Fill in your details and watch your card come to life in real-time</p>
+        </div>
+
+        <div class="generator-layout">
+            <!-- LEFT: Input Form -->
+            <div class="form-panel glass fade-in-left">
+                <div class="panel-header">
+                    <h2><i class="fas fa-edit"></i> Student Details</h2>
+                    <div class="panel-decoration"></div>
+                </div>
+                <form id="studentForm" class="student-form" autocomplete="off">
+                    <!-- Photo Upload -->
+                    <div class="photo-upload-wrapper">
+                        <div class="photo-upload" id="photoUpload">
+                            <input type="file" id="photoInput" accept="image/*" hidden>
+                            <div class="photo-ring-animated"></div>
+                            <div class="photo-placeholder" id="photoPlaceholder">
+                                <i class="fas fa-camera"></i>
+                                <span>Upload Photo</span>
+                            </div>
+                            <img id="photoPreviewImg" class="photo-preview-img" alt="Profile preview"
+                                style="display:none;">
+                        </div>
+                    </div>
+
+                    <!-- Name -->
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <input type="text" id="studentName" class="form-input" placeholder=" " maxlength="50">
+                            <label for="studentName" class="floating-label"><i class="fas fa-user"></i> Full
+                                Name</label>
+                            <div class="input-glow"></div>
+                            <div class="input-particles"></div>
+                        </div>
+                    </div>
+
+                    <!-- Course -->
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <input type="text" id="studentCourse" class="form-input" placeholder=" " maxlength="60">
+                            <label for="studentCourse" class="floating-label"><i class="fas fa-graduation-cap"></i>
+                                Course / Degree</label>
+                            <div class="input-glow"></div>
+                            <div class="input-particles"></div>
+                        </div>
+                    </div>
+
+                    <!-- College -->
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <input type="text" id="studentCollege" class="form-input" placeholder=" " maxlength="80">
+                            <label for="studentCollege" class="floating-label"><i class="fas fa-university"></i> College
+                                / University</label>
+                            <div class="input-glow"></div>
+                            <div class="input-particles"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skills -->
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <input type="text" id="studentSkills" class="form-input" placeholder=" ">
+                            <label for="studentSkills" class="floating-label"><i class="fas fa-tools"></i> Skills (comma
+                                separated)</label>
+                            <div class="input-glow"></div>
+                            <div class="input-particles"></div>
+                        </div>
+                        <div class="skills-preview" id="skillsPreview"></div>
+                    </div>
+
+                    <!-- Contact -->
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <input type="text" id="studentContact" class="form-input" placeholder=" " maxlength="60">
+                            <label for="studentContact" class="floating-label"><i class="fas fa-envelope"></i> Contact
+                                (Email / Phone)</label>
+                            <div class="input-glow"></div>
+                            <div class="input-particles"></div>
+                        </div>
+                    </div>
+
+                    <!-- Card Theme Selector -->
+                    <div class="form-group">
+                        <label class="section-label"><i class="fas fa-palette"></i> Card Theme</label>
+                        <div class="theme-selector" id="themeSelector">
+                            <button type="button" class="theme-option active" data-theme="neon" title="Neon Purple">
+                                <span class="theme-swatch neon"></span>
+                                <span class="theme-name">Neon</span>
+                            </button>
+                            <button type="button" class="theme-option" data-theme="ocean" title="Ocean Blue">
+                                <span class="theme-swatch ocean"></span>
+                                <span class="theme-name">Ocean</span>
+                            </button>
+                            <button type="button" class="theme-option" data-theme="sunset" title="Sunset Orange">
+                                <span class="theme-swatch sunset"></span>
+                                <span class="theme-name">Sunset</span>
+                            </button>
+                            <button type="button" class="theme-option" data-theme="emerald" title="Emerald Green">
+                                <span class="theme-swatch emerald"></span>
+                                <span class="theme-name">Emerald</span>
+                            </button>
+                            <button type="button" class="theme-option" data-theme="rose" title="Rose Pink">
+                                <span class="theme-swatch rose"></span>
+                                <span class="theme-name">Rose</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="form-actions">
+                        <button type="button" id="downloadBtn" class="btn btn-primary btn-glow" disabled>
+                            <i class="fas fa-download"></i> <span>Download Card</span>
+                        </button>
+                        <button type="button" id="saveBtn" class="btn btn-secondary btn-glow">
+                            <i class="fas fa-cloud-upload-alt"></i> <span>Save Profile</span>
+                        </button>
+                        <button type="reset" id="resetBtn" class="btn btn-ghost">
+                            <i class="fas fa-undo"></i> <span>Reset</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- RIGHT: Live Preview -->
+            <div class="preview-panel fade-in-right">
+                <div class="panel-header">
+                    <h2><i class="fas fa-eye"></i> Live Preview</h2>
+                    <span class="live-badge"><span class="live-dot"></span> LIVE</span>
+                </div>
+
+                <!-- 3D Card Container -->
+                <div class="card-3d-container" id="card3dContainer">
+                    <div class="card-3d-wrapper" id="card3dWrapper">
+                        <div class="card-light-effect" id="cardLightEffect"></div>
+                        <div class="profile-card" id="profileCard" data-card-theme="neon">
+                            <div class="card-shimmer"></div>
+                            <div class="card-floating-particles" id="cardParticles"></div>
+                            <div class="card-header">
+                                <div class="card-avatar-ring">
+                                    <div class="card-avatar-glow"></div>
+                                    <div class="card-avatar" id="cardAvatar">
+                                        <i class="fas fa-user-graduate"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <h3 class="card-name" id="cardName">Your Name</h3>
+                                <p class="card-course" id="cardCourse"><i class="fas fa-graduation-cap"></i>
+                                    <span>Course / Degree</span>
+                                </p>
+                                <p class="card-college" id="cardCollege"><i class="fas fa-university"></i> <span>College
+                                        / University</span></p>
+                                <div class="card-divider">
+                                    <div class="divider-glow"></div>
+                                </div>
+                                <div class="card-skills" id="cardSkills">
+                                    <span class="skill-chip placeholder-chip">Your skills appear here</span>
+                                </div>
+                                <div class="card-divider">
+                                    <div class="divider-glow"></div>
+                                </div>
+                                <p class="card-contact" id="cardContact"><i class="fas fa-envelope"></i>
+                                    <span>contact@example.com</span>
+                                </p>
+                                <div class="card-qr" id="cardQr"></div>
+                            </div>
+                            <div class="card-footer">
+                                <span class="card-watermark"><i class="fas fa-bolt"></i> StudentCard Generator</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="preview-hint"><i class="fas fa-hand-pointer"></i> Hover over the card for 3D effect</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- SECTION: Saved Profiles -->
+    <section class="saved-section" id="saved" style="display:none;">
+        <div class="section-header fade-in">
+            <div class="header-badge glass"><i class="fas fa-database"></i> Cloud Storage</div>
+            <h1>Saved <span class="gradient-text animated-gradient">Profiles</span></h1>
+            <p class="subtitle">Browse and manage all saved student profile cards</p>
+        </div>
+        <div class="saved-actions glass fade-in">
+            <button class="btn btn-primary btn-glow" id="refreshSaved">
+                <i class="fas fa-sync-alt"></i> Refresh
+            </button>
+            <div class="saved-count"><span id="profileCount">0</span> profiles</div>
+        </div>
+        <div class="saved-grid" id="savedGrid"></div>
+        <div class="empty-state" id="emptyState" style="display:none;">
+            <div class="empty-icon-wrapper">
+                <i class="fas fa-folder-open"></i>
+                <div class="empty-pulse"></div>
+            </div>
+            <h3>No Profiles Yet</h3>
+            <p>Save your first profile card to see it here!</p>
+        </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Edit Modal -->
+    <div class="modal-overlay" id="editModal" style="display:none;">
+        <div class="modal glass">
+            <div class="modal-header">
+                <h2><i class="fas fa-edit"></i> Edit Profile</h2>
+                <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="editForm" class="student-form">
+                <input type="hidden" id="editId">
+                <div class="form-group">
+                    <div class="input-wrapper">
+                        <input type="text" id="editName" class="form-input" placeholder=" ">
+                        <label for="editName" class="floating-label"><i class="fas fa-user"></i> Full Name</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="input-wrapper">
+                        <input type="text" id="editCourse" class="form-input" placeholder=" ">
+                        <label for="editCourse" class="floating-label"><i class="fas fa-graduation-cap"></i>
+                            Course</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="input-wrapper">
+                        <input type="text" id="editCollege" class="form-input" placeholder=" ">
+                        <label for="editCollege" class="floating-label"><i class="fas fa-university"></i>
+                            College</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="input-wrapper">
+                        <input type="text" id="editSkills" class="form-input" placeholder=" ">
+                        <label for="editSkills" class="floating-label"><i class="fas fa-tools"></i> Skills</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="input-wrapper">
+                        <input type="text" id="editContact" class="form-input" placeholder=" ">
+                        <label for="editContact" class="floating-label"><i class="fas fa-envelope"></i> Contact</label>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="editSaveBtn" class="btn btn-primary btn-glow"><i class="fas fa-save"></i>
+                        Update</button>
+                    <button type="button" id="editCancelBtn" class="btn btn-ghost"><i class="fas fa-times"></i>
+                        Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirm Modal -->
+    <div class="modal-overlay" id="deleteModal" style="display:none;">
+        <div class="modal glass modal-sm">
+            <div class="modal-header">
+                <h2><i class="fas fa-trash-alt"></i> Delete Profile</h2>
+                <button class="modal-close" id="deleteModalClose"><i class="fas fa-times"></i></button>
+            </div>
+            <p class="modal-body-text">Are you sure you want to delete this profile? This action cannot be undone.</p>
+            <input type="hidden" id="deleteId">
+            <div class="form-actions">
+                <button type="button" id="confirmDeleteBtn" class="btn btn-danger btn-glow"><i class="fas fa-trash"></i>
+                    Delete</button>
+                <button type="button" id="cancelDeleteBtn" class="btn btn-ghost"><i class="fas fa-times"></i>
+                    Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script src="js/three-bg.js"></script>
+    <script src="js/cursor.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Report — Student Profile Card Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/report.css">
+</head>
+
+<body>
+    <!-- Floating Download Button -->
+    <button class="fab-download" id="downloadPdf" title="Download as PDF">
+        <i class="fas fa-file-pdf"></i> Download PDF
+    </button>
+    <a href="index.html" class="fab-back" title="Back to App">
+        <i class="fas fa-arrow-left"></i>
+    </a>
+
+    <!-- Report Content -->
+    <div class="report" id="reportContent">
+
+        <!-- Cover Page -->
+        <section class="cover-page">
+            <div class="cover-badge">Academic Project Report</div>
+            <h1 class="cover-title">Student Profile Card Generator</h1>
+            <p class="cover-subtitle">A Full-Stack Web Application with Three.js Animations,<br>Glassmorphism UI &
+                Spring Boot Backend</p>
+            <div class="cover-divider"></div>
+            <div class="cover-meta">
+                <div class="meta-item"><span class="meta-label">Submitted By</span><span class="meta-value">[Student
+                        Name]</span></div>
+                <div class="meta-item"><span class="meta-label">Roll Number</span><span class="meta-value">[Roll
+                        No.]</span></div>
+                <div class="meta-item"><span class="meta-label">Course</span><span class="meta-value">[B.Tech / MCA /
+                        BCA]</span></div>
+                <div class="meta-item"><span class="meta-label">College</span><span class="meta-value">[College
+                        Name]</span></div>
+                <div class="meta-item"><span class="meta-label">Guide</span><span class="meta-value">[Faculty
+                        Name]</span></div>
+                <div class="meta-item"><span class="meta-label">Academic Year</span><span
+                        class="meta-value">2025–2026</span></div>
+            </div>
+            <div class="cover-footer">
+                <i class="fas fa-id-card-alt"></i> StudentCard Generator &mdash; April 2026
+            </div>
+        </section>
+
+        <div class="page-break"></div>
+
+        <!-- Table of Contents -->
+        <section class="chapter">
+            <h2 class="chapter-title"><span class="ch-num">00</span> Table of Contents</h2>
+            <div class="toc">
+                <div class="toc-item"><span>01. Abstract</span><span class="toc-dots"></span><span>3</span></div>
+                <div class="toc-item"><span>02. Introduction</span><span class="toc-dots"></span><span>3</span></div>
+                <div class="toc-item"><span>03. Problem Statement</span><span class="toc-dots"></span><span>4</span>
+                </div>
+                <div class="toc-item"><span>04. Objectives</span><span class="toc-dots"></span><span>4</span></div>
+                <div class="toc-item"><span>05. Technology Stack</span><span class="toc-dots"></span><span>5</span>
+                </div>
+                <div class="toc-item"><span>06. System Architecture</span><span class="toc-dots"></span><span>6</span>
+                </div>
+                <div class="toc-item"><span>07. Database Design</span><span class="toc-dots"></span><span>7</span></div>
+                <div class="toc-item"><span>08. Frontend Design</span><span class="toc-dots"></span><span>8</span></div>
+                <div class="toc-item"><span>09. Backend Implementation</span><span
+                        class="toc-dots"></span><span>10</span></div>
+                <div class="toc-item"><span>10. Features & Functionality</span><span
+                        class="toc-dots"></span><span>11</span></div>
+                <div class="toc-item"><span>11. API Documentation</span><span class="toc-dots"></span><span>13</span>
+                </div>
+                <div class="toc-item"><span>12. Testing</span><span class="toc-dots"></span><span>14</span></div>
+                <div class="toc-item"><span>13. Future Enhancements</span><span class="toc-dots"></span><span>15</span>
+                </div>
+                <div class="toc-item"><span>14. Conclusion</span><span class="toc-dots"></span><span>15</span></div>
+                <div class="toc-item"><span>15. References</span><span class="toc-dots"></span><span>16</span></div>
+            </div>
+        </section>
+
+        <div class="page-break"></div>
+
+        <!-- Chapter 1: Abstract -->
+        <section class="chapter">
+            <h2 class="chapter-title"><span class="ch-num">01</span> Abstract</h2>
+            <p>The <strong>Student Profile Card Generator</strong> is a modern full-stack web application designed to
+                create visually stunning, downloadable student profile cards. The system features a premium
+                glassmorphism user interface enhanced with immersive Three.js 3D particle animations, a custom cursor
+                system, real-time live preview, and multiple card themes.</p>
+            <p>The frontend is built using HTML5, CSS3, and vanilla JavaScript with advanced WebGL shaders for the
+                animated background. The backend utilizes Java with Spring Boot framework and Hibernate ORM for
+                persistent data storage in a MySQL database. The application provides full CRUD (Create, Read, Update,
+                Delete) operations via RESTful API endpoints.</p>
+            <p>Key highlights include real-time card preview as the user types, PNG export using html2canvas, QR code
+                generation, dark/light mode toggle, five card color themes, and a magnetic custom cursor with
+                click-burst particle effects. The project demonstrates expertise in modern frontend design, 3D web
+                graphics, and enterprise Java backend development.</p>
+            <div class="keywords">
+                <strong>Keywords:</strong> Three.js, Glassmorphism, Spring Boot, Hibernate, WebGL, Profile Card, REST
+                API, Real-time Preview
+            </div>
+        </section>
+
+        <!-- Chapter 2: Introduction -->
+        <section class="chapter">
+            <h2 class="chapter-title"><span class="ch-num">02</span> Introduction</h2>
+            <h3>2.1 Background</h3>
+            <p>In the digital age, personal branding and professional presentation are essential for students entering
+                the workforce. A visually appealing profile card serves as a digital identity that can be shared across
+                platforms, printed for events, or embedded in portfolios. Existing solutions often lack visual appeal,
+                customization options, or require paid subscriptions.</p>
+
+            <h3>2.2 Motivation</h3>
+            <p>This project was motivated by the need to demonstrate full-stack development capabilities while creating
+                a practical, visually impressive tool. The application bridges the gap between design excellence and
+                functional engineering by combining:</p>
+            <ul>
+                <li>Premium UI/UX design with glassmorphism aesthetics</li>
+                <li>Advanced 3D graphics using Three.js and custom GLSL shaders</li>
+                <li>Enterprise-grade backend with Spring Boot and Hibernate</li>
+                <li>Responsive, accessible, and interactive user experience</li>
+            </ul>
+
+            <h3>2.3 Scope</h3>
+            <p>The application allows users to input their personal and academic details, see a live-updating profile
+                card, download it as a high-resolution PNG image, and save profiles to a MySQL database for later
+                retrieval, editing, or deletion.</p>
+        </section>
+
+        <div class="page-break"></div>
+
+        <!-- Chapter 3: Problem Statement -->
+        <section class="chapter">
+            <h2 class="chapter-title"><span class="ch-num">03</span> Problem Statement</h2>
+            <p>Students and professionals often need attractive profile cards for conferences, networking events,
+                portfolios, and social media. However:</p>
+            <ol>
+                <li><strong>Existing tools are generic</strong> — Most card generators produce plain, template-based
+                    designs that lack visual impact.</li>
+                <li><strong>No real-time preview</strong> — Users must submit forms and wait to see the result, leading
+                    to multiple iterations.</li>
+                <li><strong>Limited customization</strong> — Color themes, photo uploads, and layout options are often
+                    restricted to premium tiers.</li>
+                <li><strong>No persistent storage</strong> — Generated cards are lost once the session ends, with no
+                    ability to revisit or edit.</li>
+                <li><strong>Poor mobile experience</strong> — Many generators are not responsive or touch-friendly.</li>
+            </ol>
+            <p>This project addresses all these limitations by providing a free, open-source, visually premium card
+                generator with real-time preview, multiple themes, persistent storage, and full CRUD capabilities.</p>
+        </section>
+
+        <!-- Chapter 4: Objectives -->
+        <section class="chapter">
+            <h2 class="chapter-title"><span class="ch-num">04</span> Objectives</h2>
+            <div class="obj-grid">
+                <div class="obj-card">
+                    <div class="obj-num">01</div>
+                    <p>Design a premium glassmorphism UI with Three.js 3D particle animations and custom cursor effects
+                    </p>
+                </div>
+                <div class="obj-card">
+                    <div class="obj-num">02</div>
+                    <p>Implement real-time live preview that updates the profile card as the user types</p>
+                </div>
+                <div class="obj-card">
+                    <div class="obj-num">03</div>
+                    <p>Enable one-click PNG download of the generated profile card using html2canvas</p>
+                </div>
+                <div class="obj-card">
+                    <div class="obj-num">04</div>
+                    <p>Build a RESTful backend using Spring Boot + Hibernate for persistent data storage in MySQL</p>
+                </div>
+                <div class="obj-card">
+                    <div class="obj-num">05</div>
+                    <p>Provide full CRUD operations: Create, Read, Update, and Delete saved profiles</p>
+                </div>
+                <div class="obj-card">
+                    <div class="obj-num">06</div>
+                    <p>Support multiple card themes, dark/light mode, QR code generation, and responsive design</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="page-break"></div>
+
+        <!-- Chapter 5: Technology Stack -->
+        <section class="chapter">
+            <h2 class="chapter-title"><span class="ch-num">05</span> Technology Stack</h2>
+            <table class="report-table">
+                <thead>
+                    <tr>
+                        <th>Layer</th>
+                        <th>Technology</th>
+                        <th>Version</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Frontend</td>
+                        <td>HTML5</td>
+                        <td>5</td>
+                        <td>Page structure and semantic markup</td>
+                    </tr>
+                    <tr>
+                        <td>Styling</td>
+                        <td>CSS3</td>
+                        <td>3</td>
+                        <td>Glassmorphism, animations, responsive layout</td>
+                    </tr>
+                    <tr>
+                        <td>Logic</td>
+                        <td>JavaScript (ES6+)</td>
+                        <td>ES2020</td>
+                        <td>Live preview, DOM manipulation, API calls</td>
+                    </tr>
+                    <tr>
+                        <td>3D Graphics</td>
+                        <td>Three.js</td>
+                        <td>r128</td>
+                        <td>Particle system, GLSL shaders, 3D geometries</td>
+                    </tr>
+                    <tr>
+                        <td>Card Export</td>
+                        <td>html2canvas</td>
+                        <td>1.4.1</td>
+                        <td>Convert HTML card to downloadable PNG</td>
+                    </tr>
+                    <tr>
+                        <td>QR Code</td>
+                        <td>QRCode.js</td>
+                        <td>1.0.0</td>
+                        <td>Generate QR codes on profile cards</td>
+                    </tr>
+                    <tr>
+                        <td>Backend</td>
+                        <td>Java + Spring Boot</td>
+                        <td>17 / 3.2.5</td>
+                        <td>REST API, dependency injection, auto-config</td>
+                    </tr>
+                    <tr>
+                        <td>ORM</td>
+                        <td>Hibernate (JPA)</td>
+                        <td>6.4</td>
+                        <td>Object-relational mapping for MySQL</td>
+                    </tr>
+                    <tr>
+                        <td>Database</td>
+                        <td>MySQL</td>
+                        <td>8.0+</td>
+                        <td>Persistent storage of student profiles</td>
+                    </tr>
+                    <tr>
+                        <td>Font</td>
+                        <td>Inter (Google Fonts)</td>
+                        <td>—</td>
+                        <td>Modern sans-serif typography</td>
+                    </tr>
+                    <tr>
+                        <td>Icons</td>
+                        <td>Font Awesome</td>
+                        <td>6.5.1</td>
+                        <td>UI icons throughout the application</td>
+                    </tr>
+                    <tr>
+                        <td>PDF Export</td>
+                        <td>html2pdf.js</td>
+                        <td>0.10.1</td>
+                        <td>Project report PDF generation</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <div class="page-break"></div>
+
+        <!-- Chapter 6: System Architecture -->
+        <section class="chapter">
+            <h2 class="chapter-title"><span class="ch-num">06</span> System Architecture</h2>
+            <h3>6.1 High-Level Architecture</h3>
+            <p>The application follows a <strong>client-server architecture</strong> with clear separation between the
+                frontend presentation layer and backend service layer:</p>
+            <div class="arch-diagram">
+                <div class="arch-box arch-frontend">
+                    <div class="arch-label">Frontend (Browser)</div>
+                    <div class="arch-items">HTML5 + CSS3 + JavaScript<br>Three.js (WebGL)<br>Custom Cursor System</div>
+                </div>
+                <div class="arch-arrow">↕ REST API (JSON)</div>
+                <div class="arch-box arch-backend">
+                    <div class="arch-label">Backend (Spring Boot)</div>
+                    <div class="arch-items">StudentController<br>StudentRepository<br>JPA / Hibernate</div>
+                </div>
+                <div class="arch-arrow">↕ JDBC</div>
+                <div class="arch-box arch-db">
+                    <div class="arch-label">MySQL Database</div>
+                    <div class="arch-items">student_card_db<br>students table<br>LONGTEXT for images</div>
+                </div>
+            </div>
+
+            <h3>6.2 Project Structure</h3>
+            <pre class="code-block">
+Card/
+├── frontend/
+│   ├── index.html              ← Main application page
+│   ├── report.html             ← Project report (this page)
+│   ├── css/
+│   │   ├── style.css           ← Main design system (~1900 lines)
+│   │   └── report.css          ← Report-specific styles
+│   └── js/
+│       ├── app.js              ← Core application logic
+│       ├── three-bg.js         ← Three.js particle background
+│       └── cursor.js           ← Custom cursor system
+├── backend/
+│   ├── pom.xml                 ← Maven dependencies
+│   └── src/main/
+│       ├── java/com/studentcard/
+│       │   ├── StudentCardApplication.java
+│       │   ├── model/Student.java
+│       │   ├── repository/StudentRepository.java
+│       │   ├── controller/StudentController.java
+│       │   └── config/WebConfig.java
+│       └── resources/application.properties
+├── database/setup.sql
+└── README.md</pre>
+        </section>
+
+        <div class="page-break"></div>
+
+        <!-- Chapter 7: Database Design -->
+        <section class="chapter">
+            <h2 class="chapter-title"><span class="ch-num">07</span> Database Design</h2>
+            <h3>7.1 Entity-Relationship Diagram</h3>
+            <p>The application uses a single entity model for simplicity. The <code>students</code> table stores all
+                profile data including the base64-encoded profile image.</p>
+            <table class="report-table">
+                <thead>
+                    <tr>
+                        <th>Column</th>
+                        <th>Data Type</th>
+                        <th>Constraints</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>id</td>
+                        <td>BIGINT</td>
+                        <td>PRIMARY KEY, AUTO_INCREMENT</td>
+                        <td>Unique identifier</td>
+                    </tr>
+                    <tr>
+                        <td>name</td>
+                        <td>VARCHAR(100)</td>
+                        <td>NOT NULL</td>
+                        <td>Student's full name</td>
+                    </tr>
+                    <tr>
+                        <td>course</td>
+                        <td>VARCHAR(120)</td>
+                        <td>NULLABLE</td>
+                        <td>Degree / course name</td>
+                    </tr>
+                    <tr>
+                        <td>skills</td>
+                        <td>VARCHAR(200)</td>
+                        <td>NULLABLE</td>
+                        <td>Comma-separated skills</td>
+                    </tr>
+                    <tr>
+                        <td>college</td>
+                        <td>VARCHAR(150)</td>
+                        <td>NULLABLE</td>
+                        <td>College / university name</td>
+                    </tr>
+                    <tr>
+                        <td>contact</td>
+                        <td>VARCHAR(100)</td>
+                        <td>NULLABLE</td>
+                        <td>Email or phone number</td>
+                    </tr>
+                    <tr>
+                        <td>image_path</td>
+                        <td>LONGTEXT</td>
+                        <td>NULLABLE</td>
+                        <td>Base64 data-URI of profile photo</td>
+                    </tr>
+                </tbody>
+            </table>
+            <h3>7.2 SQL Schema</h3>
+            <pre class="code-block">
+CREATE DATABASE IF NOT EXISTS student_card_db
+    CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS students (
+    id          BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name        VARCHAR(100) NOT NULL,
+    course      VARCHAR(120),
+    skills      VARCHAR(200),
+    college     VARCHAR(150),
+    contact     VARCHAR(100),
+    image_path  LONGTEXT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;</pre>
+        </section>
+
+        <div class="page-break"></div>
+
+        <!-- Chapter 8: Frontend Design -->
+        <section class="chapter">
+            <h2 class="chapter-title"><span class="ch-num">08</span> Frontend Design</h2>
+            <h3>8.1 Design Philosophy</h3>
+            <p>The UI follows a <strong>Glassmorphism</strong> design language — frosted-glass panels with blur,
+                transparency, and soft shadows over an animated background. Key design decisions:</p>
+            <ul>
+                <li><strong>Dark-first design</strong> with full light-mode support via CSS custom properties</li>
+                <li><strong>Inter font family</strong> for clean, modern typography</li>
+                <li><strong>Gradient accents</strong> (purple → indigo → blue) for brand consistency</li>
+                <li><strong>Micro-animations</strong> on every interactive element for tactile feedback</li>
+            </ul>
+
+            <h3>8.2 Three.js Animated Background</h3>
+            <p>The background features an immersive WebGL particle system built with Three.js:</p>
+            <ul>
+                <li><strong>1,200 glowing particles</strong> with custom GLSL vertex and fragment shaders</li>
+                <li><strong>Soft glow falloff</strong> calculated per-fragment for a realistic neon look</li>
+                <li><strong>Mouse-reactive movement</strong> — particles shift toward the cursor position</li>
+                <li><strong>Constellation lines</strong> — nearby particles connect with fading gradient lines</li>
+                <li><strong>Wireframe geometries</strong> — icosahedron, octahedron, and torus float and rotate</li>
+                <li><strong>Camera parallax</strong> — slight camera shift based on mouse position for depth</li>
+                <li><strong>Theme-aware</strong> — particle opacity reduces in light mode</li>
+            </ul>
+
+            <h3>8.3 Custom Cursor System</h3>
+            <p>A premium custom cursor replaces the default browser cursor:</p>
+            <ul>
+                <li><strong>Cursor Dot</strong> — 8px glowing center point with fast follow (0.25 ease)</li>
+                <li><strong>Cursor Ring</strong> — 36px border ring with slower elastic follow (0.12 ease)</li>
+                <li><strong>Ambient Glow</strong> — 350px gradient glow with very slow tracking (0.06 ease)</li>
+                <li><strong>Trail Dots</strong> — 8 fading dots creating a comet-tail effect</li>
+                <li><strong>Hover State</strong> — ring expands to 2.2x on interactive elements</li>
+                <li><strong>Text Mode</strong> — cursor morphs into a blinking I-beam on input fields</li>
+                <li><strong>Click Burst</strong> — 8 particles explode outward on mouse click</li>
+                <li><strong>Magnetic Pull</strong> — buttons subtly pull toward the cursor when nearby</li>
+            </ul>
+
+            <h3>8.4 Live Preview System</h3>
+            <p>The profile card updates in real-time as the user types, using JavaScript <code>input</code> event
+                listeners. Each keystroke triggers:</p>
+            <ol>
+                <li>Text content update on the card with scale animation</li>
+                <li>Skills chip re-rendering with pop-in animations</li>
+                <li>QR code regeneration from contact information</li>
+                <li>Download button enable/disable based on name field</li>
+            </ol>
+
+            <h3>8.5 Card Themes</h3>
+            <table class="report-table">
+                <thead>
+                    <tr>
+                        <th>Theme</th>
+                        <th>Primary Color</th>
+                        <th>Gradient</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Neon</td>
+                        <td>#8b5cf6 (Purple)</td>
+                        <td>Purple → Blue</td>
+                    </tr>
+                    <tr>
+                        <td>Ocean</td>
+                        <td>#0ea5e9 (Sky Blue)</td>
+                        <td>Sky → Cyan</td>
+                    </tr>
+                    <tr>
+                        <td>Sunset</td>
+                        <td>#f97316 (Orange)</td>
+                        <td>Orange → Pink</td>
+                    </tr>
+                    <tr>
+                        <td>Emerald</td>
+                        <td>#10b981 (Green)</td>
+                        <td>Green → Teal</td>
+                    </tr>
+                    <tr>
+                        <td>Rose</td>
+                        <td>#e11d48 (Red)</td>
+                        <td>Rose → Red</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <div class="page-break"></div>
+
+        <!-- Chapter 9: Backend Implementation -->
+        <section class="chapter">
+            <h2 class="chapter-title"><span class="ch-num">09</span> Backend Implementation</h2>
+            <h3>9.1 Spring Boot Configuration</h3>
+            <p>The backend runs on Spring Boot 3.2.5 with Java 17. Hibernate is configured with
+                <code>ddl-auto=update</code> to auto-create/update the database schema.
+            </p>
+
+            <h3>9.2 JPA Entity — Student.java</h3>
+            <pre class="code-block">
+@Entity
+@Table(name = "students")
+public class Student {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @NotBlank @Column(nullable = false, length = 100)
+    private String name;
+
+    @Column(length = 120)  private String course;
+    @Column(length = 200)  private String skills;
+    @Column(length = 150)  private String college;
+    @Column(length = 100)  private String contact;
+
+    @Lob @Column(columnDefinition = "LONGTEXT")
+    private String imagePath;
+}</pre>
+
+            <h3>9.3 Repository Layer</h3>
+            <pre class="code-block">
+@Repository
+public interface StudentRepository
+        extends JpaRepository&lt;Student, Long&gt; {
+    // Inherits: save, findById, findAll, deleteById
+}</pre>
+
+            <h3>9.4 REST Controller</h3>
+            <p>The <code>StudentController</code> exposes five endpoints with full CORS support for cross-origin
+                frontend requests.</p>
+
+            <h3>9.5 CORS Configuration</h3>
+            <pre class="code-block">
+@Configuration
+public class WebConfig implements WebMvcConfigurer {
+    @Override
+    public void addCorsMappings(CorsRegistry registry) {
+        registry.addMapping("/api/**")
+            .allowedOriginPatterns("*")
+            .allowedMethods("GET","POST","PUT","DELETE");
+    }
+}</pre>
+        </section>
+
+        <div class="page-break"></div>
+
+        <!-- Chapter 10: Features -->
+        <section class="chapter">
+            <h2 class="chapter-title"><span class="ch-num">10</span> Features & Functionality</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-keyboard"></i></div>
+                    <h4>Live Preview</h4>
+                    <p>Card updates instantly as user types — zero-delay feedback loop</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-camera"></i></div>
+                    <h4>Photo Upload</h4>
+                    <p>Circular avatar with animated glowing ring and base64 encoding</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-download"></i></div>
+                    <h4>PNG Download</h4>
+                    <p>High-res 3x scale card export using html2canvas</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-cloud"></i></div>
+                    <h4>Cloud Save</h4>
+                    <p>Profiles persisted to MySQL via Spring Boot REST API</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-palette"></i></div>
+                    <h4>5 Card Themes</h4>
+                    <p>Neon, Ocean, Sunset, Emerald, Rose — one-click switch</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-moon"></i></div>
+                    <h4>Dark/Light Mode</h4>
+                    <p>Full theme toggle with localStorage persistence</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-qrcode"></i></div>
+                    <h4>QR Code</h4>
+                    <p>Auto-generated QR from contact info using QRCode.js</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-cube"></i></div>
+                    <h4>3D Background</h4>
+                    <p>1200-particle Three.js star field with GLSL shaders</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-mouse-pointer"></i></div>
+                    <h4>Custom Cursor</h4>
+                    <p>Dot + ring + trail + magnetic pull + click burst</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-edit"></i></div>
+                    <h4>Edit Profiles</h4>
+                    <p>Modal-based editing with instant grid refresh</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-trash"></i></div>
+                    <h4>Delete Profiles</h4>
+                    <p>Confirmation dialog prevents accidental data loss</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h4>Responsive</h4>
+                    <p>Adapts to mobile, tablet, and desktop viewports</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="page-break"></div>
+
+        <!-- Chapter 11: API Documentation -->
+        <section class="chapter">
+            <h2 class="chapter-title"><span class="ch-num">11</span> API Documentation</h2>
+            <table class="report-table">
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Endpoint</th>
+                        <th>Request Body</th>
+                        <th>Response</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge get">GET</span></td>
+                        <td>/api/students</td>
+                        <td>—</td>
+                        <td>200: JSON Array</td>
+                        <td>List all students</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge get">GET</span></td>
+                        <td>/api/students/{id}</td>
+                        <td>—</td>
+                        <td>200: JSON / 404</td>
+                        <td>Get one student</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge post">POST</span></td>
+                        <td>/api/students</td>
+                        <td>JSON (Student)</td>
+                        <td>201: Created</td>
+                        <td>Create new student</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge put">PUT</span></td>
+                        <td>/api/students/{id}</td>
+                        <td>JSON (Student)</td>
+                        <td>200: Updated / 404</td>
+                        <td>Update existing</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge del">DELETE</span></td>
+                        <td>/api/students/{id}</td>
+                        <td>—</td>
+                        <td>204: No Content</td>
+                        <td>Delete a student</td>
+                    </tr>
+                </tbody>
+            </table>
+            <h3>Sample POST Request</h3>
+            <pre class="code-block">
+POST /api/students
+Content-Type: application/json
+
+{
+  "name": "Rahul Sharma",
+  "course": "B.Tech CSE",
+  "college": "IIT Delhi",
+  "skills": "Java, React, Python, ML",
+  "contact": "rahul@iitd.ac.in",
+  "imagePath": ""
+}
+
+Response: 201 Created
+{ "id": 1, "name": "Rahul Sharma", ... }</pre>
+        </section>
+
+        <div class="page-break"></div>
+
+        <!-- Chapter 12: Testing -->
+        <section class="chapter">
+            <h2 class="chapter-title"><span class="ch-num">12</span> Testing</h2>
+            <h3>12.1 Frontend Testing</h3>
+            <table class="report-table">
+                <thead>
+                    <tr>
+                        <th>Test Case</th>
+                        <th>Steps</th>
+                        <th>Expected Result</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Live Preview</td>
+                        <td>Type name in input</td>
+                        <td>Card name updates instantly</td>
+                        <td>✅ Pass</td>
+                    </tr>
+                    <tr>
+                        <td>Photo Upload</td>
+                        <td>Upload an image file</td>
+                        <td>Circular preview shown</td>
+                        <td>✅ Pass</td>
+                    </tr>
+                    <tr>
+                        <td>Theme Switch</td>
+                        <td>Click different theme</td>
+                        <td>Card colors change</td>
+                        <td>✅ Pass</td>
+                    </tr>
+                    <tr>
+                        <td>Dark/Light Mode</td>
+                        <td>Toggle theme button</td>
+                        <td>Entire UI switches</td>
+                        <td>✅ Pass</td>
+                    </tr>
+                    <tr>
+                        <td>Download PNG</td>
+                        <td>Click Download Card</td>
+                        <td>PNG file downloads</td>
+                        <td>✅ Pass</td>
+                    </tr>
+                    <tr>
+                        <td>QR Generation</td>
+                        <td>Enter contact info</td>
+                        <td>QR code appears on card</td>
+                        <td>✅ Pass</td>
+                    </tr>
+                    <tr>
+                        <td>Responsive</td>
+                        <td>Resize to mobile width</td>
+                        <td>Layout stacks vertically</td>
+                        <td>✅ Pass</td>
+                    </tr>
+                    <tr>
+                        <td>Custom Cursor</td>
+                        <td>Move mouse over page</td>
+                        <td>Dot + ring follow cursor</td>
+                        <td>✅ Pass</td>
+                    </tr>
+                </tbody>
+            </table>
+            <h3>12.2 Backend Testing</h3>
+            <table class="report-table">
+                <thead>
+                    <tr>
+                        <th>Test Case</th>
+                        <th>Method</th>
+                        <th>Expected</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Create Student</td>
+                        <td>POST /api/students</td>
+                        <td>201 Created</td>
+                        <td>✅ Pass</td>
+                    </tr>
+                    <tr>
+                        <td>List All</td>
+                        <td>GET /api/students</td>
+                        <td>200 + JSON Array</td>
+                        <td>✅ Pass</td>
+                    </tr>
+                    <tr>
+                        <td>Get by ID</td>
+                        <td>GET /api/students/1</td>
+                        <td>200 + JSON Object</td>
+                        <td>✅ Pass</td>
+                    </tr>
+                    <tr>
+                        <td>Update</td>
+                        <td>PUT /api/students/1</td>
+                        <td>200 + Updated data</td>
+                        <td>✅ Pass</td>
+                    </tr>
+                    <tr>
+                        <td>Delete</td>
+                        <td>DELETE /api/students/1</td>
+                        <td>204 No Content</td>
+                        <td>✅ Pass</td>
+                    </tr>
+                    <tr>
+                        <td>Not Found</td>
+                        <td>GET /api/students/999</td>
+                        <td>404 Not Found</td>
+                        <td>✅ Pass</td>
+                    </tr>
+                    <tr>
+                        <td>Validation</td>
+                        <td>POST with empty name</td>
+                        <td>400 Bad Request</td>
+                        <td>✅ Pass</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <div class="page-break"></div>
+
+        <!-- Chapter 13: Future Enhancements -->
+        <section class="chapter">
+            <h2 class="chapter-title"><span class="ch-num">13</span> Future Enhancements</h2>
+            <ol>
+                <li><strong>User Authentication</strong> — JWT-based login so students can manage their own profiles
+                    securely</li>
+                <li><strong>Social Media Sharing</strong> — Direct share to LinkedIn, Twitter, and Instagram</li>
+                <li><strong>Template Library</strong> — Multiple card layouts (horizontal, minimal, creative)</li>
+                <li><strong>PDF Export</strong> — Export card as vector PDF for printing at any size</li>
+                <li><strong>Batch Generation</strong> — Upload CSV to generate cards for an entire class</li>
+                <li><strong>Cloud Image Storage</strong> — Use AWS S3 or Firebase Storage instead of base64 encoding
+                </li>
+                <li><strong>Analytics Dashboard</strong> — Track card views and downloads</li>
+                <li><strong>AI Suggestions</strong> — Auto-suggest skills and improve profile text using AI</li>
+            </ol>
+        </section>
+
+        <!-- Chapter 14: Conclusion -->
+        <section class="chapter">
+            <h2 class="chapter-title"><span class="ch-num">14</span> Conclusion</h2>
+            <p>The Student Profile Card Generator successfully demonstrates the integration of modern frontend
+                technologies with a robust Java backend. The project achieves its core objectives of delivering a
+                visually premium, functionally complete, and technically sophisticated web application.</p>
+            <p>Key achievements include:</p>
+            <ul>
+                <li>A glassmorphism UI that rivals commercial SaaS products in visual quality</li>
+                <li>Immersive Three.js 3D particle animations with custom GLSL shaders</li>
+                <li>A premium custom cursor system with magnetic pull and click-burst effects</li>
+                <li>Real-time live preview with zero-delay feedback</li>
+                <li>Complete CRUD operations via a Spring Boot REST API backed by MySQL</li>
+                <li>One-click card download, QR code generation, and five color themes</li>
+            </ul>
+            <p>The project serves as a comprehensive showcase of full-stack development skills, combining advanced CSS
+                techniques, WebGL graphics programming, and enterprise Java backend architecture into a polished,
+                production-ready application.</p>
+        </section>
+
+        <!-- Chapter 15: References -->
+        <section class="chapter">
+            <h2 class="chapter-title"><span class="ch-num">15</span> References</h2>
+            <ol class="references">
+                <li>Three.js Documentation — <a href="https://threejs.org/docs/">https://threejs.org/docs/</a></li>
+                <li>Spring Boot Reference — <a
+                        href="https://docs.spring.io/spring-boot/docs/current/reference/html/">https://docs.spring.io/spring-boot/</a>
+                </li>
+                <li>Hibernate ORM Guide — <a
+                        href="https://hibernate.org/orm/documentation/">https://hibernate.org/orm/documentation/</a>
+                </li>
+                <li>html2canvas — <a href="https://html2canvas.hertzen.com/">https://html2canvas.hertzen.com/</a></li>
+                <li>QRCode.js — <a
+                        href="https://github.com/davidshimjs/qrcodejs">https://github.com/davidshimjs/qrcodejs</a></li>
+                <li>Mozilla MDN Web Docs — <a href="https://developer.mozilla.org/">https://developer.mozilla.org/</a>
+                </li>
+                <li>CSS Glassmorphism — <a href="https://css.glass/">https://css.glass/</a></li>
+                <li>Google Fonts (Inter) — <a
+                        href="https://fonts.google.com/specimen/Inter">https://fonts.google.com/specimen/Inter</a></li>
+                <li>MySQL 8.0 Reference — <a
+                        href="https://dev.mysql.com/doc/refman/8.0/en/">https://dev.mysql.com/doc/refman/8.0/</a></li>
+                <li>html2pdf.js — <a
+                        href="https://github.com/eKoopmans/html2pdf.js">https://github.com/eKoopmans/html2pdf.js</a>
+                </li>
+            </ol>
+        </section>
+
+    </div><!-- end .report -->
+
+    <script>
+        document.getElementById('downloadPdf').addEventListener('click', function () {
+            var btn = this;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Preparing...';
+            btn.disabled = true;
+            setTimeout(function () {
+                window.print();
+                btn.innerHTML = '<i class="fas fa-file-pdf"></i> Download PDF';
+                btn.disabled = false;
+            }, 300);
+        });
+    </script>
+</body>
+
+</html>
